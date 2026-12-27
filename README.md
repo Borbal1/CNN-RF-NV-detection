@@ -1,8 +1,21 @@
 # NV-Center Detection with CNN & Random Forest
 
-Automated detection and classification of Nitrogen-Vacancy (NV) centers in diamond confocal microscopy scans, developed for my **TU Delft Applied Physics Bachelor End Project (BEP)**.
+Automated detection and classification of Nitrogen-Vacancy (NV) centers in diamond confocal microscopy scans, developed for my **TU Delft Applied Physics Bachelor End Project (BEP)** (*"CNN + Random Forest Detection of Single NV Centers in Diamond Using Photon-Flux Scans"*).
+
+📄 **[Read the Full BSc Thesis (PDF)](docs/Boris_Malipaard_BEP_Thesis.pdf)**
 
 This repository combines **Laplacian-of-Gaussian (LoG) blob detection**, a **Convolutional Neural Network (CNN)** feature extractor, and a **Random Forest (RF)** classification head — along with a **synthetic dataset proof of concept**, **10-seed benchmarking** against Logistic Regression, and **Grad-CAM + t-SNE** interpretability tools.
+
+---
+
+## Key Results
+
+| Metric / Experiment | Result |
+|---|---|
+| **Real photon-flux dataset** (450 snippets augmented to 10,000; 10 random splits) | **0.75 ± 0.06 precision** (**+45% gain** over Logistic Regression) |
+| **Synthetic proof-of-concept dataset** | **95% classification accuracy** |
+| **Training speed** (AMD Ryzen 3 5400U CPU) | **~30 seconds** to convergence |
+| **Inference latency** | **57 ms** per classification |
 
 ---
 
@@ -36,6 +49,8 @@ CNN-RF-NV-detection/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
+├── docs/
+│   └── Boris_Malipaard_BEP_Thesis.pdf   # Full BSc thesis report (TU Delft, 2025)
 └── src/
     ├── config.py                  # Shared paths, HDF5 keys, and hyperparameters
     ├── data_preparation.py        # Parse RTCS .h5 scans & labels into balanced 21×21 patches
@@ -119,4 +134,5 @@ python -m src.full_pipeline --scan-dir /path/to/scan_fields/T1_0 --models-dir mo
 
 ## Author
 
-**Boris Malipaard** — BSc Applied Physics, Delft University of Technology (TU Delft).
+**Boris Malipaard** — BSc Applied Physics (Faculty of Applied Sciences / TNW), Delft University of Technology (TU Delft), 2025.  
+Supervised by **Ryoichi Ishihara** (with TAs Nikolaj Nitzche & Dylan Aliberti).

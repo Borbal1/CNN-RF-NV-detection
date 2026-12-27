@@ -19,6 +19,7 @@ outputs/
 *.npy
 *.npz
 *.pdf
+!docs/*.pdf
 
 # IDE & OS
 .vscode/
