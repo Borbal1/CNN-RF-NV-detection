@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets, trained models & generated outputs
+data/
+models/
+outputs/
+*.h5
+*.keras
+*.joblib
+*.npy
+*.npz
+*.pdf
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
